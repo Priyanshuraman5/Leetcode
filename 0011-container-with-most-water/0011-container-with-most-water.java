@@ -1,29 +1,21 @@
 class Solution {
     public int maxArea(int[] height) {
-        int end = height.length-1;
-        
+        int n = height.length;
+        int ans = 0;
         int start = 0;
-        int max = 0;
-
+        int end = height.length-1;
         while(start<end){
-            int diff = Math.abs(end - start);
-
-            int min = Math.min(height[start],height[end]);
-
-            int mul = diff * min;
-
-            max = Math.max(max , mul);
-
+            int max = Math.min(height[start],height[end]);
+            ans = Math.max((end-start)*max,ans);
             if(height[start]<height[end]){
                 start++;
             }
             else{
                 end--;
             }
-
-
         }
-        return max;
+        return ans;
+         
         
     }
 }
