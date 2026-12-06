@@ -1,31 +1,43 @@
 class Solution {
     public String reverseWords(String s) {
-        int n = s.length();
-        Stack<String> st = new Stack<String>();
-        StringBuilder str = new StringBuilder();
-        for(int i=0;i<n;i++){
-            char ch = s.charAt(i);
-            if(ch == ' '){
-                if(str.length()>0){
-                    st.push(str.toString());
-                    str.setLength(0);
+        Stack<Character> st = new Stack();
+        StringBuilder sb = new StringBuilder();
+        int i = s.length()-1;
+        while(i>=0 && s.charAt(i)==' '){
+            i--;
+            if(s.charAt(i)!=' '){
+                break;
+            }
+        }
+        int j = 0;
+        while(j<s.length() && s.charAt(j)==' '){
+            j++;
+            if(s.charAt(j)!=' '){
+                break;
+            }
+        }
+        while(i>=j){
+            if(s.charAt(i)!=' '){
+                st.push(s.charAt(i));
+            }
+            else if(s.charAt(i)==' ' && !st.isEmpty()){
+                while(!st.isEmpty()){
+                    char ch = st.pop();
+                    sb.append(ch);
                 }
+                if(i!=0) sb.append(' ');
             }
-            else{
-                str.append(ch);
-            }
+            i--;
         }
-        if(str.length()>0){
-            st.push(str.toString());
-        }
-        StringBuilder ans = new StringBuilder();
         while(!st.isEmpty()){
-            ans.append(st.pop());
-            if(!st.isEmpty()){
-                ans.append(' ');
-            }
+            sb.append(st.pop());
         }
-        return ans.toString();
-        
+        // int j = sb.length()-1;
+        // while(j>=0 && sb.charAt(j)==' '){
+        //     sb.remove(sb.charAt(j));
+        //     if(sb.charAt(j)!=' ') break;
+        // }
+        return sb.toString();
+
     }
 }
