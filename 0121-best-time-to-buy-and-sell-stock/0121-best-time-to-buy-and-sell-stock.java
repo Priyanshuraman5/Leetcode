@@ -4,9 +4,10 @@ class Solution {
         int min = prices[0];
         int ans = -1;
         for(int i=1;i<n;i++){
-            int store =  prices[i] - min;
-            ans = Math.max(store,ans);
+            int store = prices[i] - min;
             min = Math.min(min,prices[i]);
+            ans = Math.max(ans,store);
+
         }
         if(ans==-1) return 0;
         return ans;
